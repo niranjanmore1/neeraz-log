@@ -1,67 +1,83 @@
-# neeraz.log
+```console
+niranjan@neeraz:~$ cat /etc/motd
 
-A vintage broadsheet-style portfolio for Niranjan More, AI/ML Engineer and HPC Infrastructure Specialist.
+                              _
+ _ __   ___  ___ _ __ __ _ ___| | ___   __ _
+| '_ \ / _ \/ _ \ '__/ _` |_  / |/ _ \ / _` |
+| | | |  __/  __/ | | (_| |/ /| | (_) | (_| |
+|_| |_|\___|\___|_|  \__,_/___|_|\___/ \__, |
+                                       |___/
+The Engineering & Infrastructure Chronicle of Niranjan More
+```
 
-## Features
+**`$ xdg-open`** → [neeraz-log.onrender.com](https://neeraz-log.onrender.com/) *(free hosting, first load can take about a minute)*
 
-- Newspaper layout with a light and "Midnight Edition" dark theme
-- Project cards served from a database
-- Live GitHub repositories and recent commits
-- Contact form that saves each letter and emails it through Resend
-- Guestbook and a keyword-based "Ask the Desk" box
-- Rate limiting on the form endpoints
+## `$ whoami`
 
-## Tech stack
+```console
+AI/ML Engineer | HPC Infrastructure Specialist
+```
 
-FastAPI, SQLAlchemy, SQLite (or PostgreSQL), HTML, CSS and JavaScript.
+## `$ ls -1 features/`
 
-## Run locally (Windows)
+```console
+front_page/       # headline, portrait, CV
+dispatches/       # project cards
+from_the_wire/    # live GitHub activity
+career_log/       # internships and education
+letters/          # contact form with email
+guestbook/        # public endorsements
+ask_the_desk/     # keyword-based answers
+midnight_mode/    # dark theme
+```
 
-```powershell
-python -m venv .venv
-.venv\Scripts\activate
+## `$ cat stack.conf`
+
+```ini
+backend  = FastAPI, SQLAlchemy
+database = SQLite / PostgreSQL
+frontend = HTML, CSS, JavaScript
+mail     = Resend
+hosting  = Render
+```
+
+## `$ ./install.sh`
+
+```bash
+git clone https://github.com/niranjanmore1/neeraz-log.git
+cd neeraz-log
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-copy .env.example .env
-python -m uvicorn app.main:app --reload
+cp .env.example .env
+echo "RESEND_API_KEY=your_key" >> .env
+uvicorn app.main:app --reload
 ```
 
-On Linux or macOS, use `source .venv/bin/activate` and `cp`.
+## `$ curl localhost:8000/api`
 
-- Site: http://127.0.0.1:8000
-- API docs: http://127.0.0.1:8000/docs
-
-## Environment variables
-
-| Name | Purpose |
-|---|---|
-| `RESEND_API_KEY` | Sends contact-form email |
-| `DATABASE_URL` | Optional. Defaults to `sqlite:///./neeraz.db` |
-| `GITHUB_TOKEN` | Optional. Raises the GitHub API rate limit |
-
-Never commit `.env`.
-
-## API
-
-| Method | Path | Description |
-|---|---|---|
-| GET | `/api/projects` | List projects |
-| GET | `/api/github` | Repositories and commits (cached for 10 minutes) |
-| POST | `/api/contact` | Send a letter |
-| GET, POST | `/api/guestbook` | Read or add notes |
-| POST | `/api/chat` | Ask a question |
-
-## Project structure
-
+```console
+GET        /api/projects     list projects
+GET        /api/github       repos and commits
+POST       /api/contact      send a letter
+GET POST   /api/guestbook    read or add notes
+POST       /api/chat         ask a question
 ```
-app/main.py     API routes and email
-app/db.py       Database models and seed data
-static/         Page, styles, script, photo and CV
+## `$ systemctl status neeraz.log`
+
+**Live at:** https://neeraz-log.onrender.com/
+
+*Free hosting, so the first load can take about a minute.*
+
+## `$ finger niranjan`
+
+[GitHub](https://github.com/niranjanmore1) · [LinkedIn](https://linkedin.com/in/niranjansmore) · [Email](mailto:niranjanmore748@gmail.com)
+
+
+
+
+
+
+```console
+niranjan@neeraz:~$ exit
+logout
 ```
-
-## Deploy on Render
-
-- Build: `pip install -r requirements.txt`
-- Start: `uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'`
-- Add `RESEND_API_KEY` under Environment Variables
-
-The free plan wipes SQLite data on restarts and redeploys. For permanent data, set `DATABASE_URL` to a PostgreSQL address starting with `postgresql+psycopg://` and add `psycopg[binary]` to `requirements.txt`.
