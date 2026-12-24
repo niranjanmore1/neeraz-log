@@ -1,0 +1,19 @@
+:root{--bg:#EFE3B8;--card:#F5ECCE;--ink:#231C14;--sub:#4A3F32;--rule:#B8A882;--red:#7A1E1E}
+.dark{--bg:#17140f;--card:#211d16;--ink:#eadfbd;--sub:#c3b694;--rule:#5a5040;--red:#e07a6a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg) radial-gradient(ellipse,transparent 60%,#6b4a1a33);color:var(--ink);font:18px/1.55 Newsreader,Georgia,serif}
+header,main{max-width:1100px;margin:auto;padding:0 16px}header{text-align:center}a{color:inherit}
+.bar,nav,.links,.seals{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}.bar{font:12px 'JetBrains Mono',monospace;padding:8px 0;border-bottom:1px solid var(--rule)}
+h1,h2,h3,h4{font-family:'Playfair Display',serif;line-height:1.15;margin:.5em 0}h1{font-size:clamp(3rem,12vw,8rem)}h2{font-size:clamp(1.8rem,4vw,3rem)}
+nav{justify-content:center;border-block:4px double var(--ink);padding:6px}
+.ticker{overflow:hidden;white-space:nowrap;color:var(--red);border-bottom:1px solid var(--rule)}.ticker span{display:inline-block;padding-left:100%;animation:run 30s linear infinite}@keyframes run{to{transform:translateX(-100%)}}
+section{padding:24px 0;border-bottom:4px double var(--rule)}.hero{display:grid;grid-template-columns:2fr 1fr;gap:28px}.links{justify-content:flex-start}
+figure{margin:0;border:1px solid var(--ink);padding:8px}img{width:100%;filter:sepia(.9) contrast(1.1);transition:filter .4s}img:hover{filter:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}article,form{background:var(--card);border:1px solid var(--rule);padding:16px}
+.stamp{display:inline-block;color:var(--red);border:3px double;padding:0 8px;transform:rotate(-4deg);font:12px 'JetBrains Mono',monospace}
+table{width:100%;border-collapse:collapse}th,td{border:1px solid var(--rule);padding:8px;text-align:left}
+input,textarea,button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--ink);padding:8px}form input,form textarea,form>button{display:block;width:100%;margin-bottom:8px}button{cursor:pointer}ul{padding-left:18px;overflow-wrap:anywhere}
+@media(max-width:700px){.hero{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){.ticker span{animation:none;padding:0}.ticker{white-space:normal}}
+@media print{nav,.ticker,form,#theme{display:none}article{break-inside:avoid}}
+
+.hero figure{align-self:center}
+.hero img{display:block;height:auto}
