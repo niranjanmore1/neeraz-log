@@ -62,11 +62,7 @@ POST       /api/contact      send a letter
 GET POST   /api/guestbook    read or add notes
 POST       /api/chat         ask a question
 ```
-## `$ systemctl status neeraz.log`
 
-**Live at:** https://neeraz-log.onrender.com/
-
-*Free hosting, so the first load can take about a minute.*
 
 ## `$ finger niranjan`
 
